@@ -17,5 +17,5 @@ Player objects have the following fields:
 * **hero** (string): The npc short name of the player, e.g. legion_commander
 * **team** (number): The player's team, i.e. 2 for radiant and 3 for dire
 * **role** (number): 0: no role defined; 1: Safelane, 2: Offlane, 4: Midlane, 8: Other, 16: Hard support, any other number no role defined
-* **team_slot** (number): A value between 0 and 4
-* **player_index** (number): A value between 0-9 in standard games
+* **teamSlot** (number): A value between 0 and 4
+* **playerIndex** (number): A value between 0-9 in standard games
