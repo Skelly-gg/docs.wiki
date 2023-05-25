@@ -1,6 +1,6 @@
 The Skelly webhooks provide **real-time updates for Dota 2**.
 
-The API sends the most up-to-date information whenever something changes. Note that all fields are optional and might be empty at the beginning.
+The API sends the most up-to-date information using the POST method whenever something changes. Note that all fields are optional and might be empty at the beginning.
 
 The following fields are provided:
 * **mmr** (number): Player's current mmr
