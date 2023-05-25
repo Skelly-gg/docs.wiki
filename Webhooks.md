@@ -11,11 +11,11 @@ The following fields are provided:
 * **players**: An array of player objects.
 
 Player objects have the following fields:
-* **steamId **(string): 64 bit steam id
-* **accountId **(string): 32 bit account id, also known as friend id
-* **name **(string): The player's name
-* **hero **(string): The npc short name of the player, e.g. legion_commander
-* **team **(number): The player's team, i.e. 2 for radiant and 3 for dire
-* **role **(number): 0: no role defined; 1: Safelane, 2: Offlane, 4: Midlane, 8: Other, 16: Hard support, any other number no role defined
-* **team_slot **(number): // a value between 0 and 4
+* **steamId** (string): 64 bit steam id
+* **accountId** (string): 32 bit account id, also known as friend id
+* **name** (string): The player's name
+* **hero** (string): The npc short name of the player, e.g. legion_commander
+* **team** (number): The player's team, i.e. 2 for radiant and 3 for dire
+* **role** (number): 0: no role defined; 1: Safelane, 2: Offlane, 4: Midlane, 8: Other, 16: Hard support, any other number no role defined
+* **team_slot** (number): // a value between 0 and 4
 * **player_index** (number): // A value between 0-9 in standard games
