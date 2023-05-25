@@ -3,11 +3,11 @@ The Skelly webhooks provide **real-time updates for Dota 2**.
 The API sends the most up-to-date information whenever something changes. Note that all fields are optional and might be empty at the beginning.
 
 The following fields are provided:
-* **mmr **(number): Player's current mmr
-* **confidence **(number): Player's mmr confidence level
-* **gameMode **(string): The game mode played, e.g. "NONE", "GameMode_AllPick", or "GameMode_Turbo"
-* **lobbyType **(string): The lobby type, e.g. "DOTA_lobby_type_name_custom_lobby"
-* **gameState **(string): Either "playing", "idle" or "spectating"
+* **mmr** (number): Player's current mmr
+* **confidence** (number): Player's mmr confidence level
+* **gameMode** (string): The game mode played, e.g. "NONE", "GameMode_AllPick", or "GameMode_Turbo"
+* **lobbyType** (string): The lobby type, e.g. "DOTA_lobby_type_name_custom_lobby"
+* **gameState** (string): Either "playing", "idle" or "spectating"
 * **players**: An array of player objects.
 
 Player objects have the following fields:
