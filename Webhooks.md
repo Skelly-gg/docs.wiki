@@ -1,21 +1,21 @@
-The Skelly webhooks provide real-time updates for Dota 2.
+The Skelly webhooks provide **real-time updates for Dota 2**.
 
 The API sends the most up-to-date information whenever something changes. Note that all fields are optional and might be empty at the beginning.
 
 The following fields are provided:
-* mmr (number): Player's current mmr
-* confidence (number): Player's mmr confidence level
-* gameMode (string): The game mode played, e.g. "NONE", "GameMode_AllPick", or "GameMode_Turbo"
-* lobbyType (string): The lobby type, e.g. "DOTA_lobby_type_name_custom_lobby"
-* gameState (string): Either "playing", "idle" or "spectating"
-* players: An array of player objects.
+* **mmr **(number): Player's current mmr
+* **confidence **(number): Player's mmr confidence level
+* **gameMode **(string): The game mode played, e.g. "NONE", "GameMode_AllPick", or "GameMode_Turbo"
+* **lobbyType **(string): The lobby type, e.g. "DOTA_lobby_type_name_custom_lobby"
+* **gameState **(string): Either "playing", "idle" or "spectating"
+* **players**: An array of player objects.
 
 Player objects have the following fields:
-* steamId (string): 64 bit steam id
-* accountId (string): 32 bit account id, also known as friend id
-* name (string): The player's name
-* hero (string): The npc short name of the player, e.g. legion_commander
-* team (number): The player's team, i.e. 2 for radiant and 3 for dire
-* role (number): 0: no role defined; 1: Safelane, 2: Offlane, 4: Midlane, 8: Other, 16: Hard support, any other number no role defined
-* team_slot (number): // a value between 0 and 4
-* player_index (number): // A value between 0-9 in standard games
+* **steamId **(string): 64 bit steam id
+* **accountId **(string): 32 bit account id, also known as friend id
+* **name **(string): The player's name
+* **hero **(string): The npc short name of the player, e.g. legion_commander
+* **team **(number): The player's team, i.e. 2 for radiant and 3 for dire
+* **role **(number): 0: no role defined; 1: Safelane, 2: Offlane, 4: Midlane, 8: Other, 16: Hard support, any other number no role defined
+* **team_slot **(number): // a value between 0 and 4
+* **player_index** (number): // A value between 0-9 in standard games
