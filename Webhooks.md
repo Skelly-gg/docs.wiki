@@ -21,3 +21,16 @@ Player objects have the following fields:
 * **role** (number): 0: no role defined; 1: Safelane, 2: Offlane, 4: Midlane, 8: Other, 16: Hard support, any other number no role defined
 * **teamSlot** (number): A value between 0 and 4
 * **playerIndex** (number): A value between 0-9 in standard games
+
+#Adding webhooks
+The user can either manually add a webhook to his settings or your can provide a link to automatically add a webhook to the user's settings.
+
+Forward the user to the following link: https://skelly.gg
+
+The following query parameters are available:
+* url (mandatory): Your webhook url
+* source (mandatory): Identify who you are (used for the user to recognize you)
+* image (optional): Image to the Skelly page (used for the user to recognize you)
+* game (mandatory): The game you want to get real-time data. This parameter can be provided multiple times to add several games.
+
+A sample link would look like this: httsp://skelly.gg/webhook?url=https://skelly.dotabod.com2&source=dotabod&image=https://avatars.githubusercontent.com/u/117842146&game=dota2&game=valorant
