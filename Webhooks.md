@@ -23,7 +23,7 @@ Player objects have the following fields:
 * **playerIndex** (number): A value between 0-9 in standard games
 
 # Adding webhooks
-The user can either manually add a webhook to his settings or your can forward him to a Skelly page to automatically add a webhook to the his settings.
+The user can either manually add a webhook to his settings or your can forward him to a Skelly page to automatically add a webhook.
 
 Forward the user to the following link: https://skelly.gg/webhook
 
