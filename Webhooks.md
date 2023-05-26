@@ -31,6 +31,6 @@ Add the following query parameters to the link:
 * **url** (mandatory): Your webhook url
 * **source** (mandatory): Identify who you are (for the user to recognize you)
 * **image** (optional): Image shown on the Skelly page (for the user to recognize you)
-* **game** (mandatory): The game you want to get real-time data for. This parameter can be provided multiple times to add several games.
+* **game** (mandatory): The game you want to get real-time data for. To get data for several games you can add this parameter multiple times. The supported games are 'dota2' and 'valorant'.
 
-A sample link would look like this: httsp://skelly.gg/webhook?url=https://skelly.dotabod.com2&source=dotabod&image=https://avatars.githubusercontent.com/u/117842146&game=dota2&game=valorant
+Here is a sample link for illustration purposes: httsp://skelly.gg/webhook?url=https://skelly.dotabod.com2&source=dotabod&image=https://avatars.githubusercontent.com/u/117842146&game=dota2&game=valorant
