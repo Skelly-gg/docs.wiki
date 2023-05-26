@@ -22,7 +22,7 @@ Player objects have the following fields:
 * **teamSlot** (number): A value between 0 and 4
 * **playerIndex** (number): A value between 0-9 in standard games
 
-#Adding webhooks
+# Adding webhooks
 The user can either manually add a webhook to his settings or your can provide a link to automatically add a webhook to the user's settings.
 
 Forward the user to the following link: https://skelly.gg
