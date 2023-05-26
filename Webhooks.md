@@ -1,9 +1,9 @@
 # Description
-The Skelly webhooks provide **real-time updates for Dota 2 and Valorant**.
+The Skelly webhooks provide **real-time updates for Dota 2**.
 
 The API sends the most up-to-date information using the POST method whenever something changes. Note that all fields are optional and may be empty at the beginning.
 
-# Real-time data
+# Real-time data: Dota 2
 The following fields are provided:
 * **mmr** (number): Player's current mmr
 * **confidence** (number): Player's mmr confidence level
