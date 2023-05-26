@@ -29,8 +29,8 @@ For automation forward the user to the following page: https://skelly.gg/webhook
 
 Add the following query parameters to the link:
 * **url** (mandatory): Your webhook url
-* **source** (mandatory): Identify who you are (used for the user to recognize you)
-* **image** (optional): Image to the Skelly page (used for the user to recognize you)
+* **source** (mandatory): Identify who you are (for the user to recognize you)
+* **image** (optional): Image shown on the Skelly page (for the user to recognize you)
 * **game** (mandatory): The game you want to get real-time data. This parameter can be provided multiple times to add several games.
 
 A sample link would look like this: httsp://skelly.gg/webhook?url=https://skelly.dotabod.com2&source=dotabod&image=https://avatars.githubusercontent.com/u/117842146&game=dota2&game=valorant
