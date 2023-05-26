@@ -1,5 +1,5 @@
 # Description
-The Skelly webhooks provide **real-time updates for Dota 2**.
+The Skelly webhooks provide **real-time updates for Dota 2 and Valorant**.
 
 The API sends the most up-to-date information using the POST method whenever something changes. Note that all fields are optional and may be empty at the beginning.
 
