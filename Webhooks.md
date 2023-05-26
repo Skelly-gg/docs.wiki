@@ -27,7 +27,7 @@ The user can either **manually add** a webhook to his settings or your can forwa
 
 For automation forward the user to the following page: https://skelly.gg/webhook
 
-Add the following query parameters to the link:
+And add the following query parameters to the link:
 * **url** (mandatory): Your webhook url
 * **source** (mandatory): Identify who you are (for the user to recognize you)
 * **image** (optional): Image shown on the Skelly page (for the user to recognize you)
