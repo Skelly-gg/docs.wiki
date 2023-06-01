@@ -98,7 +98,7 @@ const queryParams: WebhookQueryParams = {
 };
  
 const urlParams = new URLSearchParams(queryParams);
-const url = baseUrl + "$" + urlParams.toString();
+const url = `${baseUrl}${urlParams.toString()}`;
  
 console.log(url);
 ```
