@@ -45,3 +45,18 @@ And add the following query parameters to the link:
 * **secret** (optional): String of 10 to 50 characters
 
 Here is a sample link for illustration purposes: https://skelly.gg/webhook?url=https://skelly.dotabod.com&source=dotabod&image=https://avatars.githubusercontent.com/u/117842146&game=dota2
+
+Here a code example:
+
+`const baseUrl = "https://skelly.gg";`
+`const queryParams: WebhookQueryParams = {`
+  `url: "https://skelly.dotabod.com",`
+  `source: "dotabod",`
+  `image: "https://avatars.githubusercontent.com/u/117842146",`
+  `game: "dota2",`
+`};`
+ 
+`const urlParams = new URLSearchParams(queryParams);`
+`const url = `${baseUrl}?${urlParams.toString()}`;`
+ 
+`console.log(url);`
