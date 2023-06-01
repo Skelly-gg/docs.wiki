@@ -28,8 +28,6 @@ Skelly provides an message authentication, which allows you to get signed messag
 
 If you want messages to be signed, you can add a secret key to your webhook. The secret key should be between 10 and 50 characters long. Skelly then uses this secret to sign massages using HMAC-SHA256 (hash-based message authentication code). The signature is passed in the header "skelly-signature".
 
-The webhook can contain a secret. The secret is an ASCII string containing HEX values. The string has a minimum of 20 and a maximum of 100 characters.
-
 You should consider using a random byte generator meant for cryptography, e.g. crypto.randomBytes(16) to create 16 random bytes. The 16 random bytes could then be converted to a Base64 string.
 
 # Sample server
@@ -81,12 +79,12 @@ For automation forward the user to the following page: https://skelly.gg/webhook
 
 And add the following query parameters to the link:
 * **url** (mandatory): Your webhook url
+* **secret** (optional): String of 10 to 50 characters
 * **source** (mandatory): Identify who you are (for the user to recognize you)
 * **image** (optional): Image shown on the Skelly page (for the user to recognize you)
-* **game** (mandatory): The game you want to get real-time data for. To get data for several games you can add this parameter multiple times. The supported games are 'dota2' and 'valorant'
-* **secret** (optional): String of 10 to 50 characters
+* **game** (mandatory): The game(s) you want to get real-time data for. To get data for several games you can add this parameter multiple times. The supported games are 'dota2' and 'valorant'
 
-Here is a sample link for illustration purposes: https://skelly.gg/webhook?url=https://skelly.dotabod.com&source=dotabod&image=https://avatars.githubusercontent.com/u/117842146&game=dota2
+Here is a sample link for illustration purposes: https://skelly.gg/webhook?url=https://skelly.dotabod.com&secret=MjMyZmU=&source=dotabod&image=https://avatars.githubusercontent.com/u/117842146&game=dota2
 
 Here a code example:
 
