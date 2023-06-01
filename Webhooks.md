@@ -22,6 +22,14 @@ Player objects have the following fields:
 * **teamSlot** (number): A value between 0 and 4
 * **playerIndex** (number): A value between 0-9 in standard games
 
+# Message authentication
+
+Skelly provides an optional message authentication method. You can verify that a message came from Skelly. When you add a webhook, you can pass it a secret. Skelly uses the secret as the key when creating an HMAC-SHA256 (hash-based message authentication code) signature. Skelly passes the HMAC signature in each message.
+
+The webhook can contain a secret. The secret is an ASCII string containing HEX values. The string has a minimum of 20 and a maximum of 100 characters.
+
+You should consider using a random byte generator meant for cryptography, e.g. crypto.randomBytes(32) to create 32 random bytes. The 32 random bytes can then be converted to a HEX ASCII string, which would be 64 characters long.
+
 # Adding webhooks
 The user can either **manually add** a webhook to his settings or your can forward him to a Skelly page to **automatically add** a webhook.
 
@@ -31,6 +39,7 @@ And add the following query parameters to the link:
 * **url** (mandatory): Your webhook url
 * **source** (mandatory): Identify who you are (for the user to recognize you)
 * **image** (optional): Image shown on the Skelly page (for the user to recognize you)
-* **game** (mandatory): The game you want to get real-time data for. To get data for several games you can add this parameter multiple times. The supported games are 'dota2' and 'valorant'.
+* **game** (mandatory): The game you want to get real-time data for. To get data for several games you can add this parameter multiple times. The supported games are 'dota2' and 'valorant'
+* **secret** (optional): String of HEX values
 
 Here is a sample link for illustration purposes: https://skelly.gg/webhook?url=https://skelly.dotabod.com&source=dotabod&image=https://avatars.githubusercontent.com/u/117842146&game=dota2
