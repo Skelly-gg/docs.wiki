@@ -32,8 +32,48 @@ The webhook can contain a secret. The secret is an ASCII string containing HEX v
 
 You should consider using a random byte generator meant for cryptography, e.g. crypto.randomBytes(16) to create 16 random bytes. The 16 random bytes could then be converted to a Base64 string.
 
+# Sample server
+
+This is a sample Node.js server listening to Skelly messages and verifying their authenticity.
+
+```
+const http = require("http");
+const crypto = require("crypto");
+
+const server = http.createServer(function (request, response) {
+  if (request.method === "OPTIONS") {
+    response.writeHead(200, {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "POST, GET, PUT, DELETE, OPTIONS",
+      "Access-Control-Allow-Headers":
+        "Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers",
+    });
+    response.end();
+  } else if (request.method === "POST") {
+    var body = "";
+    request.on("data", function (data) {
+      body += data;
+    });
+    request.on("end", function () {
+      console.log("Message: ", body);
+ 
+      const signature = crypto.createHmac("sha256", "23EF34ES").update(body).digest("base64");
+      const isSignatureValid = signature !== request.headers["skelly-signature"];
+      console.log(`Signature is ${isSignatureValid ? "valid" : "invalid"}`);
+
+      response.writeHead(200, { "Content-Type": "text/html", "Access-Control-Allow-Origin": "*" });
+      response.end();
+    });
+  }
+});
+
+const host = "127.0.0.1";
+const port = 3510;
+server.listen(port, host);
+```
+
 # Adding webhooks
-The user can either **manually add** a webhook to his settings or your can forward him to a Skelly page to **automatically add** a webhook.
+The user can either **manually add** a webhook (url and optional secret key) to his settings or your can forward him to a Skelly page to **automatically add** a webhook.
 
 For automation forward the user to the following page: https://skelly.gg/webhook
 
