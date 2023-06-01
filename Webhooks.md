@@ -48,7 +48,8 @@ Here is a sample link for illustration purposes: https://skelly.gg/webhook?url=h
 
 Here a code example:
 
-`const baseUrl = "https://skelly.gg";
+```
+const baseUrl = "https://skelly.gg";
 const queryParams: WebhookQueryParams = {
   url: "https://skelly.dotabod.com",
   source: "dotabod",
@@ -59,4 +60,5 @@ const queryParams: WebhookQueryParams = {
 const urlParams = new URLSearchParams(queryParams);
 const url = baseUrl + "$" + urlParams.toString();
  
-console.log(url);`
+console.log(url);
+```
