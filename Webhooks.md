@@ -3,7 +3,7 @@ The Skelly webhooks provide **real-time updates for Dota 2 and Valorant**.
 
 The API sends the most up-to-date information using the POST method whenever something changes. Note that all fields are optional and may be empty at the beginning.
 
-# Real-time message: Dota 2
+# Real-time messages: Dota 2
 The following fields are provided:
 * **steamId** (string): Player's steam id (64 bits)
 * **mmr** (number): Player's current mmr
@@ -74,7 +74,7 @@ server.listen(port, host);
 ```
 
 # Adding webhooks
-The user can either **manually add** a webhook (url and optional secret key) to his settings or your can forward him to a Skelly page to **automatically add** a webhook.
+The user can either **manually add** a webhook (he needs an url and optionally a secret key) to his settings or your can forward him to a Skelly page to **automatically add** a webhook.
 
 For automation forward the user to the following page: https://skelly.gg/webhook
 
@@ -83,11 +83,11 @@ And add the following query parameters to the link:
 * **secret** (optional): String of 10 to 50 characters
 * **source** (mandatory): Identify who you are (for the user to recognize you)
 * **image** (optional): Image shown on the Skelly page (for the user to recognize you)
-* **game** (mandatory): The game(s) you want to get real-time data for. To get data for several games you can add this parameter multiple times. The supported games are 'dota2' and 'valorant'
+* **game** (mandatory): The game(s) you want to get real-time data for. To get data for several games you can add the parameter multiple times. The currently supported games are 'dota2' and 'valorant'
 
 Here is a sample link for illustration purposes: https://skelly.gg/webhook?url=https://skelly.dotabod.com&secret=MjMcAyZmU=&source=dotabod&image=https://avatars.githubusercontent.com/u/117842146&game=dota2
 
-Here a code example:
+And here is a code example for creating an url:
 
 ```
 const baseUrl = "https://skelly.gg";
