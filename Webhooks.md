@@ -5,6 +5,7 @@ The API sends the most up-to-date information using the POST method whenever som
 
 # Real-time data: Dota 2
 The following fields are provided:
+* **steamId** (string): Player's steam id (64 bit)
 * **mmr** (number): Player's current mmr
 * **confidence** (number): Player's mmr confidence level
 * **gameMode** (string): The game mode played, e.g. "NONE", "GameMode_AllPick", or "GameMode_Turbo"
@@ -13,10 +14,10 @@ The following fields are provided:
 * **players**: An array of player objects.
 
 Player objects have the following fields:
-* **steamId** (string): 64 bit steam id
-* **accountId** (string): 32 bit account id, also known as friend id
-* **name** (string): The player's name
-* **hero** (string): The npc short name of the player, e.g. legion_commander
+* **steamId** (string): Player's steam id (64 bit)
+* **accountId** (string): Player's account id, also know as friend id (32 bit)
+* **name** (string): Player's name in the game
+* **hero** (string): The npc short name of the player's hero, e.g. legion_commander
 * **team** (number): The player's team, i.e. 2 for radiant and 3 for dire
 * **role** (number): 0: no role defined; 1: Safelane, 2: Offlane, 4: Midlane, 8: Other, 16: Hard support, any other number no role defined
 * **teamSlot** (number): A value between 0 and 4
