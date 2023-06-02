@@ -29,7 +29,7 @@ Skelly provides message authentication, which allows you to get signed messages 
 
 If you want messages to be signed, you can add a secret key to your webhook. The secret key should be between 10 and 50 characters long. Skelly then uses this secret to sign massages using HMAC-SHA256 (hash-based message authentication code). The signature is passed in the POST request's header "skelly-signature".
 
-To create secret keys you should consider using a random byte generator meant for cryptography, e.g. crypto.randomBytes(16) to create 16 random bytes. The 16 random bytes could then be converted to a Base64 string.
+To create secret keys you should consider using a random byte generator meant for cryptography, e.g. crypto.randomBytes(16) to create 16 random bytes. The 16 random bytes could then be converted to a Base64 string and be used as secret key.
 
 # Sample server
 
@@ -40,32 +40,32 @@ const http = require("http");
 const crypto = require("crypto");
 
 const server = http.createServer(function (request, response) {
-  if (request.method === "OPTIONS") {
-    response.writeHead(200, {
-      "Access-Control-Allow-Origin": "*",
-      "Access-Control-Allow-Methods": "POST, GET, PUT, DELETE, OPTIONS",
-      "Access-Control-Allow-Headers":
-        "Access-Control-Allow-Headers, Origin,Accept, X-Requested-With,
-         Content-Type, Access-Control-Request-Method,
-         Access-Control-Request-Headers",
-    });
-    response.end();
-  } else if (request.method === "POST") {
-    var body = "";
-    request.on("data", function (data) {
-      body += data;
-    });
-    request.on("end", function () {
-      console.log("Message: ", body);
+    if (request.method === "OPTIONS") {
+        response.writeHead(200, {
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Methods": "POST, GET, PUT, DELETE, OPTIONS",
+            "Access-Control-Allow-Headers":
+            "Access-Control-Allow-Headers, Origin,Accept, X-Requested-With,
+             Content-Type, Access-Control-Request-Method,
+             Access-Control-Request-Headers"
+        });
+        response.end();
+    } else if (request.method === "POST") {
+        var body = "";
+        request.on("data", function (data) {
+            body += data;
+        });
+        request.on("end", function () {
+            console.log("Message: ", body);
  
-      const signature = crypto.createHmac("sha256", "23EF34ES").update(body).digest("base64");
-      const isSignatureValid = signature !== request.headers["skelly-signature"];
-      console.log(`Signature is ${isSignatureValid ? "valid" : "invalid"}`);
+            const signature = crypto.createHmac("sha256", "23EF34ES").update(body).digest("base64");
+            const isSignatureValid = signature !== request.headers["skelly-signature"];
+            console.log(`Signature is ${isSignatureValid ? "valid" : "invalid"}`);
 
-      response.writeHead(200, { "Content-Type": "text/html", "Access-Control-Allow-Origin": "*" });
-      response.end();
-    });
-  }
+            response.writeHead(200, { "Content-Type": "text/html", "Access-Control-Allow-Origin": "*" });
+            response.end();
+        });
+    }
 });
 
 const port = 3510;
@@ -92,10 +92,10 @@ Here a code example:
 ```
 const baseUrl = "https://skelly.gg";
 const queryParams: WebhookQueryParams = {
-  url: "https://skelly.dotabod.com",
-  source: "dotabod",
-  image: "https://avatars.githubusercontent.com/u/117842146",
-  game: "dota2",
+    url: "https://skelly.dotabod.com",
+    source: "dotabod",
+    image: "https://avatars.githubusercontent.com/u/117842146",
+    game: "dota2",
 };
  
 const urlParams = new URLSearchParams(queryParams);
