@@ -3,15 +3,15 @@ The Skelly webhooks provide **real-time updates for Dota 2 and Valorant**.
 
 The API sends the most up-to-date information using the POST method whenever something changes. Note that all fields are optional and may be empty at the beginning.
 
-# Real-time data: Dota 2
+# Real-time message: Dota 2
 The following fields are provided:
 * **steamId** (string): Player's steam id (64 bits)
 * **mmr** (number): Player's current mmr
 * **confidence** (number): Player's mmr confidence level
-* **gameMode** (string): The game mode played, e.g. "NONE", "GameMode_AllPick", or "GameMode_Turbo"
-* **lobbyType** (string): The lobby type, e.g. "DOTA_lobby_type_name_custom_lobby"
+* **gameMode** (string): Game mode played, e.g. "NONE", "GameMode_AllPick", or "GameMode_Turbo"
+* **lobbyType** (string): Lobby type used, e.g. "DOTA_lobby_type_name_custom_lobby"
 * **gameState** (string): Either "playing", "idle" or "spectating"
-* **players**: An array of player objects.
+* **players**: An array of player objects
 
 Player objects have the following fields:
 * **steamId** (string): Player's steam id (64 bits)
@@ -19,17 +19,17 @@ Player objects have the following fields:
 * **name** (string): Player's name in the game
 * **hero** (string): The npc short name of the player's hero, e.g. legion_commander
 * **team** (number): The player's team, i.e. 2 for radiant and 3 for dire
-* **role** (number): 0: no role defined; 1: Safelane, 2: Offlane, 4: Midlane, 8: Other, 16: Hard support, any other number no role defined
+* **role** (number): 0: No role defined; 1: Safelane, 2: Offlane, 4: Midlane, 8: Other, 16: Hard support, any other number no role defined
 * **teamSlot** (number): A value between 0 and 4
 * **playerIndex** (number): A value between 0-9 in standard games
 
 # Message authentication
 
-Skelly provides an message authentication, which allows you to get signed messages from Skelly. This feature is optional.
+Skelly provides message authentication, which allows you to get signed messages from Skelly. This feature is optional.
 
-If you want messages to be signed, you can add a secret key to your webhook. The secret key should be between 10 and 50 characters long. Skelly then uses this secret to sign massages using HMAC-SHA256 (hash-based message authentication code). The signature is passed in the header "skelly-signature".
+If you want messages to be signed, you can add a secret key to your webhook. The secret key should be between 10 and 50 characters long. Skelly then uses this secret to sign massages using HMAC-SHA256 (hash-based message authentication code). The signature is passed in the POST request's header "skelly-signature".
 
-You should consider using a random byte generator meant for cryptography, e.g. crypto.randomBytes(16) to create 16 random bytes. The 16 random bytes could then be converted to a Base64 string.
+To create secret keys you should consider using a random byte generator meant for cryptography, e.g. crypto.randomBytes(16) to create 16 random bytes. The 16 random bytes could then be converted to a Base64 string.
 
 # Sample server
 
